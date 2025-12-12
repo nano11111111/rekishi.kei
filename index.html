@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明治の啓蒙思想と大学創設</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap');
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background-color: #f7f4ef;
+            color: #1f2937;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-[#8b3a3a] text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="navigateTo('menu')">
+                <i data-lucide="book-open" class="h-6 w-6"></i>
+                <h1 class="text-xl font-bold tracking-wider">明治の啓蒙思想と大学創設</h1>
+            </div>
+            <button id="header-back-btn" onclick="navigateTo('menu')" class="hidden text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-white transition-colors">
+                メニューに戻る
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app" class="flex-1 overflow-hidden flex flex-col max-w-6xl mx-auto w-full">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <script>
+        // --- Data Definitions ---
+        const thinkers = [
+            {
+                id: 1,
+                name: "福沢諭吉",
+                yomi: "ふくざわ ゆきち",
+                works: ["西洋事情", "学問のすゝめ", "文明論之概略"],
+                university: "慶應義塾大学 (創設)",
+                universityDesc: "1858年、藩命により江戸に開いた蘭学塾が起源。「独立自尊」を建学の精神とする。",
+                movementImpact: "『学問のすゝめ』等のベストセラーで天賦人権論や個人の独立を説き、自由民権運動の理論的土壌を作った。しかし、運動の激化に伴い、後に「官民調和」を唱え距離を置く。",
+                thought: "「独立自尊」「実学」。西洋文明の摂取を急務とし、封建的な儒教道徳を批判。個人の独立なくして国家の独立なしと説いた。",
+                group: "明六社",
+                stance: "民権論の種を蒔く / 独立自尊",
+                tags: ["教育者", "思想家", "大学創設"],
+                hints: ["「天は人の上に人を造らず」で始まるベストセラーを著した。", "一万円札の肖像としても知られる。", "慶應義塾大学の創設者。"],
+                relatedEvents: [{ event: "明六社の結成", type: "参加" }, { event: "「脱亜論」の発表", type: "執筆" }]
+            },
+            {
+                id: 2,
+                name: "中村正直",
+                yomi: "なかむら まさなお",
+                works: ["西国立志編 (自助論)", "自由之理 (自由論)"],
+                university: "東京女子師範学校 (現・お茶の水女子大学) 摂理",
+                universityDesc: "女子教育の必要性を説き、お茶の水女子大学の前身である東京女子師範学校の設立・運営に関与。また私塾「同人社」を創設。",
+                movementImpact: "ミルの『自由論』を翻訳した『自由之理』は、個人の自由と権利の重要性を説き、自由民権運動家に多大な理論的影響を与えた。",
+                thought: "キリスト教的道徳観に基づく人格主義。「天は自ら助くるものを助く」という自助の精神を紹介。",
+                group: "明六社",
+                stance: "自由主義 / キリスト教的人道主義",
+                tags: ["教育者", "翻訳家"],
+                hints: ["スマイルズの『自助論』を翻訳し『西国立志編』として出版。", "「天は自ら助くるものを助く」という言葉を広めた。", "女子教育の重要性を説き、お茶の水女子大学の前身に関与。"],
+                relatedEvents: [{ event: "明六社の結成", type: "参加" }]
+            },
+            {
+                id: 3,
+                name: "中江兆民",
+                yomi: "なかえ ちょうみん",
+                works: ["民約訳解 (社会契約論)"],
+                university: "仏学塾 (私塾)",
+                universityDesc: "フランス学を教える「仏学塾」を開き、多くの青年を育成した。",
+                movementImpact: "ルソーの『社会契約論』を漢訳・注釈した『民約訳解』で人民主権を説き、「東洋のルソー」と呼ばれた。自由民権運動の精神的支柱。",
+                thought: "「回復的民権」（人民が自ら勝ち取る権利）を主張し、政府から与えられる「恩賜的民権」を批判した。",
+                group: "自由党",
+                stance: "急進的民権論 / ルソー主義",
+                tags: ["思想家", "民権運動家"],
+                hints: ["「東洋のルソー」と呼ばれた。", "『民約訳解』でルソーの社会契約論を紹介。", "「回復的民権」を主張した。"],
+                relatedEvents: [{ event: "自由党の結成", type: "理論的支柱" }, { event: "保安条例による東京退去", type: "対象者" }]
+            },
+            {
+                id: 4,
+                name: "森有礼",
+                yomi: "もり ありのり",
+                works: ["明六雑誌 (発起人)", "妻妾論"],
+                university: "商法講習所 (現・一橋大学) 創設",
+                universityDesc: "1875年、商業道徳と実業家の育成を目指し商法講習所を創設。これが現在の一橋大学となる。",
+                movementImpact: "啓蒙団体「明六社」を組織し、初期の啓蒙活動を牽引したが、自身は政府高官となり、国家主義的な教育政策を推進する立場へ。",
+                thought: "契約結婚の実践など合理的精神を持つ一方、初代文部大臣として「国体」を重視した教育令を制定。",
+                group: "明六社",
+                stance: "国家主義 / 開明官僚",
+                tags: ["官僚", "大学創設", "外交官"],
+                hints: ["初代文部大臣を務めた。", "一橋大学の起源となる商法講習所を創設。", "「明六社」の発起人の一人。"],
+                relatedEvents: [{ event: "明六社の結成", type: "発起人" }, { event: "学校令（帝国大学令など）の制定", type: "主導" }]
+            },
+            {
+                id: 5,
+                name: "西周",
+                yomi: "にし あまね",
+                works: ["万国公法 (翻訳)", "百一新論"],
+                university: "独逸学協会学校 (現・獨協大学) 初代校長",
+                universityDesc: "ドイツの学問・文化を学ぶ独逸学協会学校の初代校長を務めた。",
+                movementImpact: "西洋哲学（Philosophyを「哲学」と翻訳）や法学を日本に紹介したが、基本的には官僚として政府の立場を維持した。",
+                thought: "西洋哲学の体系的紹介。「知」と「行」の分離を説くなど、合理的な学問体系の構築を目指した。",
+                group: "明六社",
+                stance: "啓蒙官僚 / 哲学導入",
+                tags: ["官僚", "哲学者", "大学関連"],
+                hints: ["「哲学」「主観」「客観」などの訳語を作った。", "獨協大学の前身である独逸学協会学校の初代校長。", "津田真道と共にオランダへ留学した。"],
+                relatedEvents: [{ event: "軍人勅諭の起草", type: "関与" }, { event: "明六社の結成", type: "参加" }]
+            },
+            {
+                id: 6,
+                name: "加藤弘之",
+                yomi: "かとう ひろゆき",
+                works: ["国体新論", "人権新説"],
+                university: "東京大学 (初代総理)",
+                universityDesc: "1877年設立の東京大学で初代総理（現在の総長にあたる）を務め、アカデミズムの基礎を築いた。",
+                movementImpact: "初期は天賦人権論を唱えたが、民権運動の高まりに対し『人権新説』で社会進化論を用いて天賦人権を否定。民権派から激しい批判を浴びた。",
+                thought: "初期の「天賦人権論」から、後期の「優勝劣敗」の社会進化論へ転向。国家の権利を個人の権利より優先する立場へ。",
+                group: "明六社",
+                stance: "転向 / 社会進化論 / 官学アカデミズム",
+                tags: ["学者", "大学総長", "論争の中心"],
+                hints: ["東京大学の初代総理（総長）。", "最初は天賦人権論を説いたが、後に否定し批判を浴びた。", "『人権新説』で社会進化論を導入した。"],
+                relatedEvents: [{ event: "天賦人権論争", type: "否定派の急先鋒" }, { event: "東京大学の設立", type: "初代総理" }]
+            },
+            {
+                id: 7,
+                name: "西村茂樹",
+                yomi: "にしむら しげき",
+                works: ["日本道徳論"],
+                university: "日本弘道会 (創設)",
+                universityDesc: "道徳振興のための日本弘道会を設立。また、皇室・華族の教育（華族女学校など）にも深く関与。",
+                movementImpact: "急速な欧化主義や民権論に対し、伝統的な道徳の重要性を説く保守的な立場をとった。",
+                thought: "「国民道徳」の確立を主張。西洋の知識と東洋の道徳の折衷を図る。",
+                group: "明六社",
+                stance: "道徳重視 / 保守的啓蒙",
+                tags: ["道徳家", "教育者"],
+                hints: ["道徳の振興を目指し「日本弘道会」を設立。", "欧化主義に対し、伝統的道徳の重要性を説いた。", "『日本道徳論』の著者。"],
+                relatedEvents: [{ event: "教育勅語の渙発", type: "思想的影響" }]
+            },
+            {
+                id: 8,
+                name: "植木枝盛",
+                yomi: "うえき えもり",
+                works: ["民権自由論", "天賦人権弁"],
+                university: "ー",
+                universityDesc: "在野の運動家として活動。特定の大学創設者ではないが、その思想は法政大学などの民権法学の系譜に影響を与える。",
+                movementImpact: "加藤弘之の『人権新説』を批判し、天賦人権論を擁護。私擬憲法「東洋大日本国国憲按」で抵抗権や革命権を盛り込んだ。",
+                thought: "徹底した人民主権論。政府が悪政を行えば、人民はこれを覆す権利があるとした。",
+                group: "自由党",
+                stance: "急進的民権論 / 抵抗権",
+                tags: ["民権運動家", "理論家"],
+                hints: ["私擬憲法「東洋大日本国国憲按」を起草。", "抵抗権や革命権を認める急進的な民権論を展開。", "土佐出身の自由民権運動家。"],
+                relatedEvents: [{ event: "私擬憲法の作成", type: "起草" }, { event: "天賦人権論争", type: "擁護派" }]
+            },
+            {
+                id: 9,
+                name: "馬場辰猪",
+                yomi: "ばば たつい",
+                works: ["天賦人権論"],
+                university: "明治学院 (設立に関与)",
+                universityDesc: "キリスト教系の教育機関設立に関わりがある。",
+                movementImpact: "植木枝盛らと共に、天賦人権論を否定した加藤弘之を厳しく批判。民権運動の理論的支柱の一人。",
+                thought: "西洋の法思想に基づき、個人の固有の権利を擁護。",
+                group: "国友会",
+                stance: "民権論擁護",
+                tags: ["思想家", "民権運動家"],
+                hints: ["土佐出身で、イギリスへの留学経験を持つ。", "加藤弘之の天賦人権否定論を激しく批判した。", "明治学院の設立に関与。"],
+                relatedEvents: [{ event: "天賦人権論争", type: "擁護派" }]
+            },
+            {
+                id: 10,
+                name: "田口卯吉",
+                yomi: "たぐち うきち",
+                works: ["日本開化小史"],
+                university: "東京経済学講習所",
+                universityDesc: "経済学の普及に努めた。",
+                movementImpact: "政府の保護貿易政策を批判し、自由貿易論を展開。民間の立場から言論活動を行う。",
+                thought: "自由主義経済論（日本のアダム・スミス）。歴史を文明の進歩の過程として捉えた。",
+                group: "東京経済雑誌",
+                stance: "自由経済論 / 在野史家",
+                tags: ["経済学者", "歴史家"],
+                hints: ["『日本開化小史』で文明史的な歴史記述を行った。", "日本のアダム・スミスとも呼ばれる経済論を展開。", "『東京経済雑誌』を発行し自由貿易を主張。"],
+                relatedEvents: [{ event: "条約改正交渉", type: "内地雑居尚早論批判など" }]
+            },
+            {
+                id: 11,
+                name: "津田真道",
+                yomi: "つだ まみち",
+                works: ["泰西国法論"],
+                university: "蕃書調所",
+                universityDesc: "東京大学の前身の一つである蕃書調所などで教鞭をとる。",
+                movementImpact: "日本初の西洋近代法学の啓蒙書を通じて、法治国家の概念を広めた。",
+                thought: "法治主義。西周と共にオランダ留学を経験し、西洋法学を導入。",
+                group: "明六社",
+                stance: "法学者 / 啓蒙官僚",
+                tags: ["法学者", "官僚"],
+                hints: ["西周と共にオランダへ留学した。", "『泰西国法論』を著し、西洋法学を導入。", "明六社のメンバー。"],
+                relatedEvents: [{ event: "明六社の結成", type: "参加" }]
+            }
+        ];
+
+        const chronologyData = [
+            { year: 1868, era: "明治元年", politics: "五箇条の御誓文", thought: "福沢諭吉らが西洋文明紹介に着手", note: "「万機公論」の文言が後の民権運動の根拠に" },
+            { year: 1871, era: "明治4年", politics: "廃藩置県 / 岩倉使節団派遣", thought: "中江兆民らフランス留学へ", note: "中央集権国家の確立と西洋視察" },
+            { year: 1872, era: "明治5年", politics: "学制発布", thought: "『学問のすゝめ』初編 (福沢)", note: "国民皆学と実学の奨励。個人の独立を説く" },
+            { year: 1873, era: "明治6年", politics: "徴兵令 / 明治6年の政変", thought: "明六社 結成", note: "森有礼、福沢、西周らが集結。啓蒙活動のピーク" },
+            { year: 1874, era: "明治7年", politics: "民撰議院設立の建白書", thought: "『民権自由論』(植木)などの執筆開始", note: "自由民権運動の勃発。言論活動の活発化" },
+            { year: 1875, era: "明治8年", politics: "漸次立憲政体樹立の詔", thought: "福沢『文明論之概略』 / 商法講習所設立", note: "政府も立憲化を約束しつつ、民権派を牽制" },
+            { year: 1877, era: "明治10年", politics: "西南戦争", thought: "東京大学 設立 (加藤弘之が総理)", note: "武力による反乱の終焉→言論による民権運動へ" },
+            { year: 1881, era: "明治14年", politics: "国会開設の勅諭 / 明治14年の政変", thought: "加藤弘之『人権新説』(天賦人権否定)", note: "政府方針の決定と同時に、思想界の分断が決定的となる" },
+            { year: 1882, era: "明治15年", politics: "条約改正交渉の難航", thought: "中江兆民『民約訳解』", note: "民権運動のバイブル登場。一方で政府は集会条例等で弾圧" },
+            { year: 1886, era: "明治19年", politics: "内閣制度発足(前年) / 帝国大学令", thought: "森有礼文相による国家主義教育の推進", note: "教育が「国家のための人材育成」へとシフト" },
+            { year: 1889, era: "明治22年", politics: "大日本帝国憲法 発布", thought: "三宅雪嶺ら政教社『日本人』創刊", note: "天皇主権国家の法的完成。欧化主義への反動（国粋保存）" },
+            { year: 1890, era: "明治23年", politics: "第1回帝国議会 / 教育勅語", thought: "中江兆民、衆議院議員に当選", note: "立憲政治の開始と、忠君愛国道徳の確立" }
+        ];
+
+        const movementData = [
+            {
+                name: "明治維新 (文明開化)",
+                period: "1868年〜",
+                summary: "幕藩体制から中央集権国家への転換。西洋文明の積極的な導入。",
+                relation: "啓蒙思想家は「明六社」などを通じ、西洋の科学・政治・法思想を紹介して、近代化の知的基盤を提供した。",
+                keyFigures: ["福沢諭吉", "西周", "森有礼"]
+            },
+            {
+                name: "自由民権運動",
+                period: "1874年〜1880年代",
+                summary: "藩閥政治を批判し、国会開設と憲法制定を求めた政治運動。",
+                relation: "「天賦人権論」が運動の理論的支柱となった。植木枝盛や中江兆民らは、人民の権利や革命権を主張して運動をリードした。",
+                keyFigures: ["植木枝盛", "中江兆民", "馬場辰猪"]
+            },
+            {
+                name: "天賦人権論争",
+                period: "1881年〜1882年頃",
+                summary: "人権は天から与えられたものか、国家の進化と共に生じるものかを巡る大論争。",
+                relation: "加藤弘之が『人権新説』で社会進化論を用いて天賦人権を否定。これに対し植木枝盛や馬場辰猪が猛反論を展開し、思想界を二分した。",
+                keyFigures: ["加藤弘之(否定)", "植木枝盛(擁護)", "馬場辰猪(擁護)"]
+            },
+            {
+                name: "欧化主義と国粋保存運動",
+                period: "1880年代後半",
+                summary: "鹿鳴館に代表される極端な欧化政策への反動として、日本の伝統的価値を再評価する動き。",
+                relation: "西村茂樹は「日本道徳論」で伝統道徳の維持を訴え、後の教育勅語につながる流れを作った。",
+                keyFigures: ["西村茂樹", "志賀重昂", "陸羯南"]
+            }
+        ];
+
+        const timelineEvents = [
+            ...chronologyData.map(d => ({ year: d.year, event: d.politics.split("/")[0] })),
+            { year: 1871, event: "岩倉使節団 派遣" },
+            { year: 1885, event: "内閣制度 創設" }
+        ];
+
+        // --- State Management ---
+        const state = {
+            currentView: 'menu', // menu, database, timeline, hint, survival
+            subView: 'list', // list, chart, chronology, revolution
+            selectedThinker: null,
+            comparisonMode: false,
+            comparisonList: [],
+            searchTerm: "",
+            wrongQuestions: [], // { type, questionLabel, correctAnswerLabel, missCount, ...details }
+            reviewTarget: null, // timeline, hint, survival
+            game: {
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                gameState: 'playing', // playing, correct, wrong, finished
+                currentQuestion: null,
+                wrongList: [],
+                missCount: 0 // For review mode display
+            }
+        };
+
+        // --- Utils ---
+        const getColorClass = (tag) => {
+            const map = {
+                "大学創設": "bg-indigo-100 text-indigo-800",
+                "教育者": "bg-green-100 text-green-800",
+                "思想家": "bg-blue-100 text-blue-800",
+                "民権運動家": "bg-red-100 text-red-800",
+                "官僚": "bg-gray-100 text-gray-800",
+                "論争の中心": "bg-yellow-100 text-yellow-800",
+            };
+            return map[tag] || "bg-gray-100 text-gray-600";
+        };
+
+        // --- State Actions ---
+        function navigateTo(view) {
+            state.currentView = view;
+            if (view === 'menu') {
+                state.reviewTarget = null;
+                // ヘッダーボタンの表示切り替えはrenderAppで行う
+            }
+            renderApp();
+        }
+
+        function handleWrongAnswer(data) {
+            // Find existing
+            const index = state.wrongQuestions.findIndex(q => 
+                q.type === data.type && 
+                q.questionLabel === data.questionLabel && 
+                q.thinkerId === data.thinkerId
+            );
+
+            if (index !== -1) {
+                state.wrongQuestions[index].missCount = (state.wrongQuestions[index].missCount || 1) + 1;
+            } else {
+                state.wrongQuestions.push({ ...data, missCount: 1 });
+            }
+        }
+
+        function handleCorrectReview(data) {
+            state.wrongQuestions = state.wrongQuestions.filter(q => 
+                !(q.type === data.type && q.questionLabel === data.questionLabel && q.thinkerId === data.thinkerId)
+            );
+        }
+
+        // --- Rendering Core ---
+        function renderApp() {
+            const app = document.getElementById('app');
+            const headerBtn = document.getElementById('header-back-btn');
+            
+            // Header Button Visibility
+            if (state.currentView === 'menu') {
+                headerBtn.classList.add('hidden');
+            } else {
+                headerBtn.classList.remove('hidden');
+            }
+
+            app.innerHTML = ''; // Clear
+
+            if (state.currentView === 'menu') renderMenu(app);
+            else if (state.currentView === 'database') renderDatabase(app);
+            else if (state.currentView === 'timeline') renderTimelineGame(app);
+            else if (state.currentView === 'hint') renderHintGame(app);
+            else if (state.currentView === 'survival') renderSurvivalGame(app);
+
+            // Re-initialize Icons
+            lucide.createIcons();
+        }
+
+        // --- Render Functions ---
+
+        function renderMenu(container) {
+            const timelineWrongs = state.wrongQuestions.filter(q => q.type === 'timeline');
+            const hintWrongs = state.wrongQuestions.filter(q => q.type === 'hint');
+            const survivalWrongs = state.wrongQuestions.filter(q => q.type === 'survival');
+
+            const html = `
+                <div class="max-w-4xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6 pt-10 animate-fade-in">
+                    <!-- Main Database -->
+                    <div onclick="navigateTo('database')" class="md:col-span-2 bg-white p-8 rounded-xl shadow-md border-l-8 border-[#8b3a3a] hover:shadow-xl transition-all cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <h2 class="text-2xl font-bold text-[#8b3a3a] mb-2 flex items-center"><i data-lucide="book-open" class="mr-3 h-8 w-8"></i> 思想家・大学図鑑を見る</h2>
+                            <p class="text-gray-600">人物、思想比較、年表、革命と運動を体系的に学習。</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="h-8 w-8 text-gray-300 group-hover:text-[#8b3a3a] transition-colors"></i>
+                    </div>
+
+                    <!-- Games -->
+                    <div onclick="startTimelineGame(false)" class="bg-amber-50 p-6 rounded-xl border border-amber-200 hover:shadow-lg hover:bg-amber-100 transition-all cursor-pointer">
+                        <div class="flex items-center mb-4"><div class="p-3 bg-amber-200 rounded-full mr-3 text-amber-800"><i data-lucide="history"></i></div><h3 class="text-xl font-bold text-amber-900">歴史の流れを救え！</h3></div>
+                        <p class="text-sm text-amber-800 mb-4">年代整序問題（10問）。</p>
+                    </div>
+
+                    <div onclick="startHintGame(false)" class="bg-sky-50 p-6 rounded-xl border border-sky-200 hover:shadow-lg hover:bg-sky-100 transition-all cursor-pointer">
+                        <div class="flex items-center mb-4"><div class="p-3 bg-sky-200 rounded-full mr-3 text-sky-800"><i data-lucide="help-circle"></i></div><h3 class="text-xl font-bold text-sky-900">私は誰でしょう？</h3></div>
+                        <p class="text-sm text-sky-800 mb-4">ヒントから人物を当てる（10問）。</p>
+                    </div>
+
+                    <div onclick="startSurvivalGame(false)" class="md:col-span-2 bg-red-50 p-6 rounded-xl border border-red-200 hover:shadow-lg hover:bg-red-100 transition-all cursor-pointer">
+                        <div class="flex items-center mb-2"><div class="p-2 bg-red-200 rounded-full mr-3 text-red-800"><i data-lucide="alert-triangle" class="h-5 w-5"></i></div><h3 class="text-xl font-bold text-red-900">4択サバイバル</h3></div>
+                        <p class="text-sm text-red-800">思想・出来事の総合問題（10問）。間違えても最後まで解けます。</p>
+                    </div>
+
+                    <!-- Review Section -->
+                    <div class="md:col-span-2 mt-4 pt-6 border-t border-gray-300">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 flex items-center"><i data-lucide="refresh-cw" class="mr-2"></i> 復習モード（苦手を克服！）</h3>
+                        <p class="text-sm text-gray-500 mb-4">復習モードで正解すると、リストから削除されます。何度も間違えた問題は「苦手度」が上がります。</p>
+                        <div class="grid grid-cols-3 gap-4">
+                            <button ${timelineWrongs.length === 0 ? 'disabled' : `onclick="startTimelineGame(true)"`} class="p-3 rounded-lg border text-center ${timelineWrongs.length > 0 ? 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200' : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'}">
+                                <div class="font-bold">歴史の流れ</div>
+                                <div class="text-xs mt-1">${timelineWrongs.length > 0 ? `${timelineWrongs.length}問の弱点` : 'クリア済！'}</div>
+                            </button>
+                            <button ${hintWrongs.length === 0 ? 'disabled' : `onclick="startHintGame(true)"`} class="p-3 rounded-lg border text-center ${hintWrongs.length > 0 ? 'bg-sky-100 border-sky-300 text-sky-900 hover:bg-sky-200' : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'}">
+                                <div class="font-bold">私は誰でしょう</div>
+                                <div class="text-xs mt-1">${hintWrongs.length > 0 ? `${hintWrongs.length}問の弱点` : 'クリア済！'}</div>
+                            </button>
+                            <button ${survivalWrongs.length === 0 ? 'disabled' : `onclick="startSurvivalGame(true)"`} class="p-3 rounded-lg border text-center ${survivalWrongs.length > 0 ? 'bg-red-100 border-red-300 text-red-900 hover:bg-red-200' : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'}">
+                                <div class="font-bold">4択サバイバル</div>
+                                <div class="text-xs mt-1">${survivalWrongs.length > 0 ? `${survivalWrongs.length}問の弱点` : 'クリア済！'}</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- Database Logic ---
+        function setSubView(view) {
+            state.subView = view;
+            state.selectedThinker = null;
+            state.comparisonList = [];
+            renderApp();
+        }
+
+        function toggleComparisonMode() {
+            state.comparisonMode = !state.comparisonMode;
+            state.selectedThinker = null;
+            state.comparisonList = [];
+            renderApp();
+        }
+
+        function selectThinker(id) {
+            if (state.comparisonMode) {
+                if (state.comparisonList.includes(id)) {
+                    state.comparisonList = state.comparisonList.filter(tid => tid !== id);
+                } else {
+                    if (state.comparisonList.length < 2) {
+                        state.comparisonList.push(id);
+                    } else {
+                        // Replace second one logic could go here, but simple limit is safer
+                    }
+                }
+            } else {
+                state.selectedThinker = thinkers.find(t => t.id === id);
+            }
+            renderApp();
+        }
+
+        function updateSearch(term) {
+            state.searchTerm = term;
+            renderApp();
+        }
+
+        function renderDatabase(container) {
+            const filtered = thinkers.filter(t => 
+                t.name.includes(state.searchTerm) || 
+                t.works.some(w => w.includes(state.searchTerm)) ||
+                t.university.includes(state.searchTerm)
+            );
+
+            // Tab rendering
+            const renderTabs = () => `
+                <div class="bg-white border-b border-stone-200 px-4 pt-4 flex space-x-1 shadow-sm overflow-x-auto">
+                    ${['list', 'chart', 'chronology', 'revolution'].map(view => {
+                        const labels = {list: '人物図鑑', chart: '思想比較', chronology: '関連年表', revolution: '革命と運動'};
+                        const icons = {list: 'users', chart: 'bar-chart-2', chronology: 'calendar', revolution: 'flag'};
+                        const active = state.subView === view;
+                        return `
+                            <button onclick="setSubView('${view}')" class="px-4 py-2 rounded-t-lg font-bold text-sm whitespace-nowrap transition-colors flex items-center ${active ? 'bg-[#8b3a3a] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+                                <i data-lucide="${icons[view]}" class="inline h-4 w-4 mr-1"></i> ${labels[view]}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            // List rendering
+            let mainContent = '';
+            
+            if (state.subView === 'list') {
+                const isDetailVisible = state.selectedThinker || (state.comparisonMode && state.comparisonList.length === 2);
+                
+                // List Column
+                const listColumn = `
+                    <div class="lg:col-span-4 flex flex-col space-y-4 h-full ${isDetailVisible && !state.comparisonMode ? 'hidden lg:flex' : ''} ${state.comparisonMode && state.comparisonList.length >= 2 ? 'hidden lg:flex' : ''}">
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-stone-200">
+                            <div class="relative">
+                                <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4"></i>
+                                <input type="text" placeholder="検索..." class="w-full pl-9 pr-3 py-2 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8b3a3a] text-sm" value="${state.searchTerm}" oninput="updateSearch(this.value)">
+                            </div>
+                            <div class="mt-2 flex justify-between items-center text-xs text-gray-500 px-1">
+                                <span>${filtered.length} 名</span>
+                                <button onclick="toggleComparisonMode()" class="flex items-center space-x-1 hover:text-[#8b3a3a] ${state.comparisonMode ? 'text-[#8b3a3a] font-bold' : ''}">
+                                    <i data-lucide="git-compare" class="h-3 w-3"></i><span>${state.comparisonMode ? 'キャンセル' : '比較モード'}</span>
+                                </button>
+                            </div>
+                            ${state.comparisonMode ? `
+                                <div class="mt-3 bg-blue-50 border border-blue-200 rounded p-2 text-center animate-fade-in">
+                                    <p class="text-xs text-blue-800 font-bold mb-2">比較したい2人を選択してください</p>
+                                    <div class="flex justify-center gap-2">
+                                        <div class="w-1/2 p-2 rounded border text-xs font-bold truncate ${state.comparisonList[0] ? 'bg-white border-blue-400 text-blue-900' : 'bg-gray-100 border-gray-300 text-gray-400'}">
+                                            ${state.comparisonList[0] ? thinkers.find(t=>t.id===state.comparisonList[0]).name : '1人目'}
+                                        </div>
+                                        <div class="text-gray-400 font-bold">VS</div>
+                                        <div class="w-1/2 p-2 rounded border text-xs font-bold truncate ${state.comparisonList[1] ? 'bg-white border-blue-400 text-blue-900' : 'bg-gray-100 border-gray-300 text-gray-400'}">
+                                            ${state.comparisonList[1] ? thinkers.find(t=>t.id===state.comparisonList[1]).name : '2人目'}
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="space-y-3 overflow-y-auto pb-20 max-h-[calc(100vh-250px)]">
+                            ${filtered.map(t => `
+                                <div onclick="selectThinker(${t.id})" class="bg-white p-4 rounded-lg shadow-sm border cursor-pointer transition-all duration-200 ${state.selectedThinker?.id === t.id ? 'border-[#8b3a3a] ring-1 ring-[#8b3a3a] bg-red-50' : 'border-stone-200 hover:border-[#8b3a3a]'} ${state.comparisonMode && state.comparisonList.includes(t.id) ? 'border-blue-500 ring-2 ring-blue-500 bg-blue-50' : ''}">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-lg font-bold text-gray-900">${t.name}</h3>
+                                            <p class="text-xs text-gray-500 mb-2">${t.yomi}</p>
+                                            <div class="flex flex-wrap">${t.tags.map(tag => `<span class="px-2 py-1 rounded-full text-xs font-semibold mr-1 mb-1 ${getColorClass(tag)}">${tag}</span>`).join('')}</div>
+                                        </div>
+                                        ${state.comparisonMode && state.comparisonList.includes(t.id) ? '<div class="w-5 h-5 rounded-full border flex items-center justify-center bg-blue-500 border-blue-500 text-white">✓</div>' : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                // Detail Column
+                let detailColumn = '';
+                if (state.comparisonMode && state.comparisonList.length > 0) {
+                    if (state.comparisonList.length < 2) {
+                        detailColumn = `
+                            <div class="lg:col-span-8 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden flex flex-col h-full overflow-y-auto hidden lg:flex items-center justify-center text-center text-gray-400 py-20">
+                                <i data-lucide="users" class="h-16 w-16 mb-4 opacity-30"></i>
+                                <p>リストからあと${2 - state.comparisonList.length}人選択してください</p>
+                            </div>
+                        `;
+                    } else {
+                        const t1 = thinkers.find(t => t.id === state.comparisonList[0]);
+                        const t2 = thinkers.find(t => t.id === state.comparisonList[1]);
+                        const renderCompCard = (t) => `
+                            <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                                <h3 class="text-xl font-bold text-center mb-2">${t.name}</h3>
+                                <div class="space-y-3 text-sm">
+                                    <div><span class="font-bold text-gray-500 text-xs block">政治的立場</span>${t.stance}</div>
+                                    <div><span class="font-bold text-gray-500 text-xs block">大学</span>${t.university}</div>
+                                    <div><span class="font-bold text-gray-500 text-xs block">民権運動への影響</span>${t.movementImpact}</div>
+                                </div>
+                            </div>
+                        `;
+                        detailColumn = `
+                            <div class="lg:col-span-8 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden flex flex-col h-full overflow-y-auto">
+                                <div class="p-6">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <h2 class="text-2xl font-bold flex items-center"><i data-lucide="git-compare" class="mr-2 text-blue-600"></i> 思想家比較</h2>
+                                        <button onclick="toggleComparisonMode()" class="lg:hidden text-sm bg-gray-100 px-3 py-1 rounded">閉じる</button>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        ${renderCompCard(t1)}
+                                        ${renderCompCard(t2)}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                } else if (state.selectedThinker) {
+                    const t = state.selectedThinker;
+                    detailColumn = `
+                        <div class="lg:col-span-8 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden flex flex-col h-full">
+                            <div class="bg-[#8b3a3a] text-white p-6 relative">
+                                <button onclick="state.selectedThinker=null;renderApp()" class="lg:hidden absolute top-4 right-4 text-white"><i data-lucide="x" class="h-6 w-6"></i></button>
+                                <h2 class="text-3xl font-bold mb-2">${t.name}</h2>
+                                <div class="flex flex-wrap gap-2">${t.works.map(w => `<span class="bg-white/20 px-2 py-1 text-sm rounded">📖 ${w}</span>`).join('')}</div>
+                            </div>
+                            <div class="p-6 space-y-6 overflow-y-auto h-full">
+                                <section>
+                                    <h3 class="text-lg font-bold text-[#8b3a3a] border-b border-[#8b3a3a]/20 mb-2">思想と背景</h3>
+                                    <p class="text-gray-800 mb-2">${t.thought}</p>
+                                    <div class="bg-orange-50 p-3 rounded text-sm text-orange-900 font-bold">立場: ${t.stance}</div>
+                                </section>
+                                <section>
+                                    <h3 class="text-lg font-bold text-indigo-800 border-b border-indigo-100 mb-2">大学・教育との関わり</h3>
+                                    <div class="bg-indigo-50 p-4 rounded text-sm text-indigo-900">
+                                        <span class="block font-bold mb-1">${t.university}</span>
+                                        ${t.universityDesc}
+                                    </div>
+                                </section>
+                                <section>
+                                    <h3 class="text-lg font-bold text-red-800 border-b border-red-100 mb-2">自由民権運動への影響</h3>
+                                    <p class="text-gray-700">${t.movementImpact}</p>
+                                </section>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Empty state
+                    detailColumn = `
+                        <div class="lg:col-span-8 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden flex flex-col h-full hidden lg:flex items-center justify-center text-center text-gray-500">
+                            <i data-lucide="book-open" class="h-16 w-16 text-[#8b3a3a] mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">思想家・大学図鑑</h3>
+                            <p>左のリストから人物を選択してください。</p>
+                        </div>
+                    `;
+                }
+
+                mainContent = `<div class="flex-1 p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-hidden h-[calc(100vh-140px)]">${listColumn}${detailColumn}</div>`;
+            } else if (state.subView === 'chart') {
+                mainContent = renderComparisonChart();
+            } else if (state.subView === 'chronology') {
+                mainContent = renderChronology();
+            } else if (state.subView === 'revolution') {
+                mainContent = renderRevolution();
+            }
+
+            container.innerHTML = `
+                <div class="flex flex-col h-full bg-[#f7f4ef]">
+                    ${renderTabs()}
+                    ${mainContent}
+                </div>
+            `;
+        }
+
+        function renderComparisonChart() {
+            return `
+                <div class="col-span-12 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden h-full p-6 overflow-y-auto">
+                    <h3 class="text-xl font-bold mb-4 flex items-center text-gray-800"><i data-lucide="bar-chart-2" class="mr-2 text-[#8b3a3a]"></i> 思想比較チャート</h3>
+                    <p class="text-sm text-gray-600 mb-6 bg-yellow-50 p-3 rounded border border-yellow-100">当時の政治状況の変化（政府の統制強化）に伴い、啓蒙思想家たちの立ち位置がどのように分化していったかを比較します。</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-[#8b3a3a] text-white">
+                                    <th class="p-3 border border-[#a14c4c] w-1/6">時期区分</th>
+                                    <th class="p-3 border border-[#a14c4c] w-1/4">政治・社会の動向</th>
+                                    <th class="p-3 border border-[#a14c4c] w-1/4 bg-indigo-900">官僚・アカデミズム<br><span class="text-xs font-normal opacity-80">(国家・国権重視)</span></th>
+                                    <th class="p-3 border border-[#a14c4c] w-1/4 bg-red-900">在野・民権派<br><span class="text-xs font-normal opacity-80">(国民・民権重視)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white hover:bg-gray-50">
+                                    <td class="p-4 border border-gray-200 font-bold align-top">
+                                        <div class="text-lg text-[#8b3a3a]">明治初期</div><div class="text-xs text-gray-500 mt-1">1868年〜1873年頃</div><div class="text-xs font-bold mt-2 bg-gray-100 inline-block px-2 py-1 rounded">文明開化期</div>
+                                    </td>
+                                    <td class="p-4 border border-gray-200 align-top"><ul class="list-disc pl-4 space-y-1 text-gray-700"><li><strong>五箇条の御誓文</strong></li><li>廃藩置県、学制発布</li><li>急速な西洋化政策</li></ul></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-indigo-50/30"><div class="font-bold text-indigo-800 mb-1">【明六社】の結成</div><p class="mb-2 text-xs">官民の別なく啓蒙思想家が集結。旧弊打破を目指す。</p></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-red-50/30"><div class="font-bold text-red-800 mb-1">天賦人権論の導入</div><p class="mb-2 text-xs">『学問のすゝめ』等がベストセラーに。個人の独立と平等を説く。</p></td>
+                                </tr>
+                                <tr class="bg-stone-50 hover:bg-gray-100">
+                                    <td class="p-4 border border-gray-200 font-bold align-top"><div class="text-lg text-[#8b3a3a]">明治中期</div><div class="text-xs text-gray-500 mt-1">1874年〜1881年頃</div><div class="text-xs font-bold mt-2 bg-gray-200 inline-block px-2 py-1 rounded">自由民権運動期</div></td>
+                                    <td class="p-4 border border-gray-200 align-top"><ul class="list-disc pl-4 space-y-1 text-gray-700"><li><strong>民撰議院設立建白書</strong></li><li>西南戦争</li><li>国会開設の勅諭</li></ul></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-indigo-50/50"><div class="font-bold text-indigo-800 mb-1">【天賦人権否定】</div><p class="mb-2 text-xs">社会進化論を用いて人権を否定。</p><div class="text-xs font-bold">加藤弘之『人権新説』</div></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-red-50/50"><div class="font-bold text-red-800 mb-1">【抵抗権・革命権】</div><p class="mb-2 text-xs">急進的な権利論を展開。</p><div class="text-xs font-bold">植木枝盛、中江兆民</div></td>
+                                </tr>
+                                <tr class="bg-white hover:bg-gray-50">
+                                    <td class="p-4 border border-gray-200 font-bold align-top"><div class="text-lg text-[#8b3a3a]">明治後期</div><div class="text-xs text-gray-500 mt-1">1882年〜1890年頃</div><div class="text-xs font-bold mt-2 bg-gray-100 inline-block px-2 py-1 rounded">国家体制確立期</div></td>
+                                    <td class="p-4 border border-gray-200 align-top"><ul class="list-disc pl-4 space-y-1 text-gray-700"><li><strong>大日本帝国憲法</strong></li><li>教育勅語</li></ul></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-indigo-50/30"><div class="font-bold text-indigo-800 mb-1">【国家主義・道徳】</div><p class="mb-2 text-xs">国家のための教育・道徳を重視。</p></td>
+                                    <td class="p-4 border border-gray-200 align-top bg-red-50/30"><div class="font-bold text-red-800 mb-1">【分断と転向】</div><p class="mb-2 text-xs">弾圧、または現実路線への転換。</p></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderChronology() {
+            return `
+                <div class="col-span-12 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden h-full p-6 overflow-y-auto">
+                    <h3 class="text-xl font-bold mb-6 flex items-center text-gray-800"><i data-lucide="calendar" class="mr-2 text-[#8b3a3a]"></i> 政治・思想 比較年表</h3>
+                    <div class="relative">
+                        <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-stone-300 hidden md:block"></div>
+                        <div class="space-y-8">
+                            ${chronologyData.map(data => `
+                                <div class="flex flex-col md:flex-row items-stretch relative">
+                                    <div class="md:absolute md:left-1/2 md:top-0 md:transform md:-translate-x-1/2 md:-translate-y-2 z-10 flex flex-col items-center mb-2 md:mb-0">
+                                        <span class="bg-[#8b3a3a] text-white font-bold px-3 py-1 rounded-full text-sm shadow-md border-2 border-white">${data.year}</span>
+                                        <span class="text-xs font-bold text-stone-500 bg-white px-2 rounded mt-1 shadow-sm border border-stone-200">${data.era}</span>
+                                    </div>
+                                    <div class="flex-1 md:pr-10 md:text-right p-4 bg-red-50/50 rounded-lg md:bg-transparent md:p-0 mb-2 md:mb-0 border md:border-0 border-red-100">
+                                        <h4 class="font-bold text-red-800 text-sm md:text-base flex items-center md:justify-end"><span class="md:hidden mr-2">🏛️</span>${data.politics}</h4>
+                                    </div>
+                                    <div class="flex-1 md:pl-10 p-4 bg-indigo-50/50 rounded-lg md:bg-transparent md:p-0 border md:border-0 border-indigo-100">
+                                        <h4 class="font-bold text-indigo-800 text-sm md:text-base flex items-center"><span class="md:hidden mr-2">💡</span>${data.thought}</h4>
+                                        <p class="text-xs text-gray-600 mt-2 bg-white/60 p-2 rounded inline-block border border-stone-200 shadow-sm">${data.note}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRevolution() {
+            return `
+                <div class="col-span-12 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden h-full p-6 overflow-y-auto bg-stone-50">
+                    <h3 class="text-xl font-bold mb-6 flex items-center text-gray-800"><i data-lucide="flag" class="mr-2 text-[#8b3a3a]"></i> 歴史的革命と運動と啓蒙思想</h3>
+                    <div class="grid grid-cols-1 gap-6">
+                        ${movementData.map(mov => `
+                            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-5 hover:shadow-md transition-shadow">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 border-b border-gray-100 pb-3">
+                                    <div>
+                                        <h4 class="text-xl font-bold text-[#8b3a3a]">${mov.name}</h4>
+                                        <span class="text-sm font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded mt-1 inline-block">${mov.period}</span>
+                                    </div>
+                                    <div class="mt-2 md:mt-0 flex flex-wrap gap-2">
+                                        ${mov.keyFigures.map(fig => `<span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100">${fig}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-bold text-sm text-gray-700 mb-1 flex items-center"><span class="w-1 h-4 bg-gray-400 mr-2 rounded"></span>運動の概要</h5>
+                                        <p class="text-sm text-gray-600 leading-relaxed bg-gray-50 p-3 rounded">${mov.summary}</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-indigo-700 mb-1 flex items-center"><span class="w-1 h-4 bg-indigo-400 mr-2 rounded"></span>啓蒙思想との関わり</h5>
+                                        <p class="text-sm text-gray-600 leading-relaxed bg-indigo-50/50 p-3 rounded border border-indigo-100">${mov.relation}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Game Logic: Timeline ---
+        function startTimelineGame(isReview) {
+            state.currentView = 'timeline';
+            state.reviewTarget = isReview ? 'timeline' : null;
+            state.game = { score: 0, currentIndex: 0, wrongList: [], gameState: 'playing' };
+            nextTimelineQuestion();
+            renderApp();
+        }
+
+        function nextTimelineQuestion() {
+            if (state.game.currentIndex >= 10) {
+                state.game.gameState = 'finished';
+                renderApp();
+                return;
+            }
+
+            let source = timelineEvents;
+            let missCount = 0;
+            if (state.reviewTarget) {
+                const wrongs = state.wrongQuestions.filter(q => q.type === 'timeline');
+                if (wrongs.length > 0) {
+                    // Logic: Normally we'd pick the specific event set, but since it's random, we simulate review
+                    missCount = Math.max(...wrongs.map(w => w.missCount || 0));
+                }
+            }
+
+            const shuffled = [...source].sort(() => 0.5 - Math.random());
+            const picked = shuffled.slice(0, 3);
+            state.game.currentQuestion = {
+                events: [...picked].sort(() => 0.5 - Math.random()),
+                correctOrder: [...picked].sort((a,b) => a.year - b.year),
+                selectedOrder: []
+            };
+            state.game.missCount = missCount;
+            state.game.gameState = 'playing';
+            renderApp();
+        }
+
+        function handleTimelineSelect(idx) {
+            const ev = state.game.currentQuestion.events[idx];
+            if (state.game.currentQuestion.selectedOrder.includes(ev)) return;
+            
+            state.game.currentQuestion.selectedOrder.push(ev);
+            if (state.game.currentQuestion.selectedOrder.length === 3) {
+                checkTimelineAnswer();
+            }
+            renderApp();
+        }
+
+        function checkTimelineAnswer() {
+            const order = state.game.currentQuestion.selectedOrder;
+            const isCorrect = order[0].year <= order[1].year && order[1].year <= order[2].year;
+            
+            state.game.gameState = isCorrect ? 'correct' : 'wrong';
+            
+            const qData = {
+                type: 'timeline',
+                questionLabel: "年代整序",
+                correctAnswerLabel: [...state.game.currentQuestion.events].sort((a,b)=>a.year-b.year).map(e=>e.event).join(' → '),
+                thinkerId: null
+            };
+
+            if (isCorrect) {
+                state.game.score++;
+                if (state.reviewTarget) handleCorrectReview(qData);
+            } else {
+                state.game.wrongList.push(qData);
+                handleWrongAnswer(qData);
+            }
+            renderApp();
+        }
+
+        function renderTimelineGame(container) {
+            if (state.game.gameState === 'finished') {
+                renderResult(container);
+                return;
+            }
+
+            const q = state.game.currentQuestion;
+            const events = q.events;
+            const selected = q.selectedOrder;
+            const isFinished = state.game.gameState !== 'playing';
+
+            const html = `
+                <div class="flex flex-col h-full p-6 bg-stone-50 relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold flex items-center text-amber-700">
+                            <i data-lucide="history" class="mr-2"></i> 歴史の流れを救え！ ${state.reviewTarget ? '<span class="ml-2 bg-amber-600 text-white text-xs px-2 py-1 rounded">復習</span>' : ''}
+                        </h2>
+                        <div class="flex flex-col items-end">
+                            <div class="text-amber-900 font-bold">問 ${state.game.currentIndex + 1} / 10</div>
+                            ${state.reviewTarget && state.game.missCount > 0 ? `<div class="text-xs font-bold text-red-600 flex items-center mt-1 bg-red-100 px-2 py-1 rounded-full"><i data-lucide="flame" class="w-3 h-3 mr-1"></i> 苦手度: Lv.${state.game.missCount}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex-1 max-w-2xl mx-auto w-full">
+                        <p class="text-center mb-6 text-gray-600">次の3つの出来事を、<strong>古い順（年代順）</strong>にタップしてください。</p>
+                        <div class="grid gap-4 mb-8">
+                            ${events.map((ev, idx) => `
+                                <button onclick="handleTimelineSelect(${idx})" ${isFinished || selected.includes(ev) ? 'disabled' : ''} class="p-4 rounded-xl border-2 text-lg font-bold transition-all relative ${selected.includes(ev) ? 'bg-amber-100 border-amber-500 text-amber-900 opacity-50' : 'bg-white border-stone-200 hover:border-amber-400 hover:shadow-md text-gray-800'}">
+                                    ${selected.includes(ev) ? `<span class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-amber-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">${selected.indexOf(ev) + 1}</span>` : ''}
+                                    ${ev.event}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${isFinished ? `
+                            <div class="p-6 rounded-lg text-center mb-6 animate-fade-in ${state.game.gameState === 'correct' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                <h3 class="text-2xl font-bold mb-2 flex justify-center items-center">
+                                    ${state.game.gameState === 'correct' ? '<i data-lucide="check-circle" class="mr-2"></i> 正解！' : '<i data-lucide="x-circle" class="mr-2"></i> 残念…'}
+                                </h3>
+                                <div class="text-left bg-white/50 p-4 rounded mt-4 inline-block w-full max-w-sm">
+                                    <p class="font-bold mb-2 text-center text-sm">正しい年表</p>
+                                    ${q.correctOrder.map(e => `<div class="flex justify-between gap-4 border-b border-black/10 last:border-0 py-1 text-sm"><span class="font-mono font-bold">${e.year}年</span><span>${e.event}</span></div>`).join('')}
+                                </div>
+                                <div class="mt-6">
+                                    <button onclick="state.game.currentIndex++; nextTimelineQuestion()" class="bg-amber-600 text-white px-8 py-3 rounded-full font-bold hover:bg-amber-700 shadow-lg">次の問題へ</button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- Game Logic: Three Hint ---
+        function startHintGame(isReview) {
+            state.currentView = 'hint';
+            state.reviewTarget = isReview ? 'hint' : null;
+            state.game = { score: 0, currentIndex: 0, wrongList: [], gameState: 'playing', hintLevel: 0 };
+            nextHintQuestion();
+            renderApp();
+        }
+
+        function nextHintQuestion() {
+            if (state.game.currentIndex >= 10) {
+                state.game.gameState = 'finished';
+                renderApp();
+                return;
+            }
+
+            let target;
+            let missCount = 0;
+            if (state.reviewTarget) {
+                const wrongs = state.wrongQuestions.filter(q => q.type === 'hint');
+                if (wrongs.length > 0) {
+                    const item = wrongs[Math.floor(Math.random() * wrongs.length)];
+                    target = thinkers.find(t => t.id === item.thinkerId);
+                    missCount = item.missCount || 0;
+                }
+            }
+            if (!target) target = thinkers[Math.floor(Math.random() * thinkers.length)];
+
+            const others = thinkers.filter(t => t.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+            const options = [...others, target].sort(() => 0.5 - Math.random());
+
+            state.game.currentQuestion = { target, options };
+            state.game.hintLevel = 0;
+            state.game.missCount = missCount;
+            state.game.gameState = 'playing';
+            renderApp();
+        }
+
+        function advanceHint() {
+            state.game.hintLevel = Math.min(state.game.hintLevel + 1, 2);
+            renderApp();
+        }
+
+        function checkHintAnswer(id) {
+            if (state.game.gameState !== 'playing') return;
+            
+            const isCorrect = id === state.game.currentQuestion.target.id;
+            state.game.gameState = isCorrect ? 'correct' : 'wrong';
+            
+            const qData = {
+                type: 'hint',
+                questionLabel: "私は誰でしょう？",
+                correctAnswerLabel: state.game.currentQuestion.target.name,
+                thinkerId: state.game.currentQuestion.target.id
+            };
+
+            if (isCorrect) {
+                state.game.score++;
+                if (state.reviewTarget) handleCorrectReview(qData);
+            } else {
+                state.game.wrongList.push(qData);
+                handleWrongAnswer(qData);
+            }
+            renderApp();
+        }
+
+        function renderHintGame(container) {
+            if (state.game.gameState === 'finished') {
+                renderResult(container);
+                return;
+            }
+
+            const q = state.game.currentQuestion;
+            const isFinished = state.game.gameState !== 'playing';
+            const level = state.game.hintLevel;
+
+            const html = `
+                <div class="flex flex-col h-full p-6 bg-sky-50 relative">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold flex items-center text-sky-700">
+                            <i data-lucide="help-circle" class="mr-2"></i> 私は誰でしょう？ ${state.reviewTarget ? '<span class="ml-2 bg-sky-600 text-white text-xs px-2 py-1 rounded">復習</span>' : ''}
+                        </h2>
+                        <div class="flex flex-col items-end">
+                            <div class="text-sky-900 font-bold">問 ${state.game.currentIndex + 1} / 10</div>
+                            ${state.reviewTarget && state.game.missCount > 0 ? `<div class="text-xs font-bold text-red-600 flex items-center mt-1 bg-red-100 px-2 py-1 rounded-full"><i data-lucide="flame" class="w-3 h-3 mr-1"></i> 苦手度: Lv.${state.game.missCount}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex-1 max-w-2xl mx-auto w-full flex flex-col">
+                        <div class="bg-white p-6 rounded-xl shadow-md border border-sky-200 mb-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-bold text-gray-500 mb-4 text-center">この人物は誰？</h3>
+                            
+                            <div class="space-y-4 mb-6 flex-1">
+                                ${[0, 1, 2].map(l => `
+                                    <div class="p-4 rounded-lg border transition-all duration-300 ${level >= l ? 'bg-sky-50 border-sky-300 opacity-100' : 'bg-gray-50 border-gray-100 opacity-30'}">
+                                        <div class="flex items-start">
+                                            <span class="font-bold text-xs bg-sky-200 text-sky-800 px-2 py-1 rounded mr-2 shrink-0">ヒント${l + 1}</span>
+                                            <span class="text-sm text-gray-800">${level >= l ? q.target.hints[l] : '???'}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="h-12 mb-6 flex justify-center items-center">
+                                ${!isFinished && level < 2 ? `
+                                    <button onclick="advanceHint()" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold py-2 px-6 rounded-full text-sm transition-colors">次のヒントを見る ▼</button>
+                                ` : isFinished ? `
+                                    <div class="font-bold text-lg ${state.game.gameState === 'correct' ? 'text-green-600' : 'text-red-600'}">
+                                        ${state.game.gameState === 'correct' ? '正解！' : `正解: ${q.target.name}`}
+                                    </div>
+                                ` : '<span class="text-gray-400 text-xs">ヒントは以上です</span>'}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mt-auto">
+                                ${q.options.map(opt => `
+                                    <button onclick="checkHintAnswer(${opt.id})" ${isFinished ? 'disabled' : ''} class="p-3 bg-white border-2 border-gray-200 rounded-lg hover:border-sky-500 hover:bg-sky-50 font-bold text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed h-16 flex items-center justify-center text-sm md:text-base">
+                                        ${opt.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+
+                            ${isFinished ? `
+                                <div class="mt-6 text-center animate-fade-in">
+                                    <button onclick="state.game.currentIndex++; nextHintQuestion()" class="bg-sky-600 text-white px-8 py-3 rounded-full font-bold shadow hover:bg-sky-700 w-full md:w-auto">次の問題へ</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- Game Logic: Survival ---
+        function startSurvivalGame(isReview) {
+            state.currentView = 'survival';
+            state.reviewTarget = isReview ? 'survival' : null;
+            state.game = { score: 0, currentIndex: 0, wrongList: [], gameState: 'playing' };
+            nextSurvivalQuestion();
+            renderApp();
+        }
+
+        function nextSurvivalQuestion() {
+            if (state.game.currentIndex >= 10) {
+                state.game.gameState = 'finished';
+                renderApp();
+                return;
+            }
+
+            let target;
+            let missCount = 0;
+            if (state.reviewTarget) {
+                const wrongs = state.wrongQuestions.filter(q => q.type === 'survival');
+                if (wrongs.length > 0) {
+                    const item = wrongs[Math.floor(Math.random() * wrongs.length)];
+                    target = thinkers.find(t => t.id === item.thinkerId);
+                    missCount = item.missCount || 0;
+                }
+            }
+            if (!target) target = thinkers[Math.floor(Math.random() * thinkers.length)];
+
+            // Generate question logic logic
+            const types = ['work', 'university', 'thought', 'event'];
+            const availableTypes = target.relatedEvents ? types : types.filter(t => t !== 'event');
+            const type = availableTypes[Math.floor(Math.random() * availableTypes.length)];
+            
+            let qText = "";
+            let qTypeLabel = "";
+            if (type === 'work') {
+                const w = target.works[Math.floor(Math.random() * target.works.length)];
+                qText = `『${w}』を著した人物は？`;
+                qTypeLabel = "【著作】";
+            } else if (type === 'university') {
+                if (target.university === 'ー') {
+                    // Retry generation if no university
+                    nextSurvivalQuestion(); 
+                    return; 
+                }
+                qText = `${target.university}に関連する人物は？`;
+                qTypeLabel = "【大学】";
+            } else if (type === 'event') {
+                const ev = target.relatedEvents[Math.floor(Math.random() * target.relatedEvents.length)];
+                qText = `「${ev.event}」に関与、またはその中心となった人物は？`;
+                qTypeLabel = "【歴史】";
+            } else {
+                qText = `「${target.thought.substring(0, 30)}...」という思想を持っていたのは？`;
+                qTypeLabel = "【思想】";
+            }
+
+            const others = thinkers.filter(t => t.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+            const options = [...others, target].sort(() => 0.5 - Math.random());
+
+            state.game.currentQuestion = { target, options, text: qText, typeLabel: qTypeLabel };
+            state.game.missCount = missCount;
+            renderApp();
+        }
+
+        function checkSurvivalAnswer(id) {
+            const q = state.game.currentQuestion;
+            const isCorrect = id === q.target.id;
+            
+            const qData = {
+                type: 'survival',
+                questionLabel: q.text,
+                correctAnswerLabel: q.target.name,
+                thinkerId: q.target.id
+            };
+
+            if (isCorrect) {
+                state.game.score++;
+                if (state.reviewTarget) handleCorrectReview(qData);
+                // Proceed directly
+                state.game.currentIndex++;
+                nextSurvivalQuestion();
+            } else {
+                state.game.wrongList.push(qData);
+                handleWrongAnswer(qData);
+                alert(`不正解！正解は ${q.target.name} です。`);
+                state.game.currentIndex++;
+                nextSurvivalQuestion();
+            }
+        }
+
+        function renderSurvivalGame(container) {
+            if (state.game.gameState === 'finished') {
+                renderResult(container);
+                return;
+            }
+
+            const q = state.game.currentQuestion;
+
+            const html = `
+                <div class="flex flex-col h-full p-6 bg-red-50 relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold flex items-center text-red-700">
+                            <i data-lucide="alert-triangle" class="mr-2"></i> 4択サバイバル ${state.reviewTarget ? '<span class="ml-2 bg-red-600 text-white text-xs px-2 py-1 rounded">復習</span>' : ''}
+                        </h2>
+                        <div class="flex flex-col items-end">
+                            <div class="text-red-900 font-bold">問 ${state.game.currentIndex + 1} / 10</div>
+                            ${state.reviewTarget && state.game.missCount > 0 ? `<div class="text-xs font-bold text-red-600 flex items-center mt-1 bg-red-100 px-2 py-1 rounded-full"><i data-lucide="flame" class="w-3 h-3 mr-1"></i> 苦手度: Lv.${state.game.missCount}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex-1 max-w-2xl mx-auto w-full flex flex-col items-center justify-center">
+                        <div class="w-full">
+                            <div class="flex justify-between items-end mb-4 border-b border-red-200 pb-2">
+                                <div class="flex items-center">
+                                    <span class="text-xs bg-white border border-red-200 px-2 py-1 rounded text-red-500 font-bold">${q.typeLabel}</span>
+                                </div>
+                                <span class="text-sm text-red-500 font-bold">正解数: ${state.game.score}</span>
+                            </div>
+                            
+                            <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-red-100 mb-8 min-h-[160px] flex items-center justify-center text-center">
+                                <h3 class="text-xl font-bold text-gray-800 leading-relaxed">${q.text}</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${q.options.map(opt => `
+                                    <button onclick="checkSurvivalAnswer(${opt.id})" class="p-4 bg-white border border-red-100 rounded-lg hover:bg-red-600 hover:text-white font-bold text-gray-700 transition-colors shadow-sm text-lg">
+                                        ${opt.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- Result Screen ---
+        function renderResult(container) {
+            const { score, wrongList } = state.game;
+            const total = 10;
+            const retryFunc = state.currentView === 'timeline' ? 'startTimelineGame' : state.currentView === 'hint' ? 'startHintGame' : 'startSurvivalGame';
+            const isReview = state.reviewTarget !== null;
+
+            const html = `
+                <div class="flex flex-col items-center justify-center h-full p-6 text-center animate-fade-in bg-white/50">
+                    <div class="bg-white p-8 rounded-xl shadow-xl border-2 border-[#8b3a3a] max-w-lg w-full">
+                        <div class="mx-auto mb-4 flex justify-center text-${score >= 8 ? 'yellow-500' : 'gray-400'}">
+                            <i data-lucide="trophy" class="h-16 w-16"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">結果発表</h2>
+                        <div class="text-5xl font-bold text-[#8b3a3a] mb-6">${score} <span class="text-2xl text-gray-500">/ ${total}</span></div>
+                        
+                        ${wrongList.length > 0 ? `
+                            <div class="mb-6 text-left bg-red-50 p-4 rounded-lg max-h-60 overflow-y-auto border border-red-100">
+                                <h4 class="font-bold text-red-800 mb-3 text-sm flex items-center border-b border-red-200 pb-2">
+                                    <i data-lucide="alert-triangle" class="h-4 w-4 mr-2"></i> 間違えた問題（復習リストに追加）
+                                </h4>
+                                <ul class="space-y-3 text-sm">
+                                    ${wrongList.map(item => `
+                                        <li class="bg-white p-2 rounded border border-red-100 shadow-sm flex justify-between items-center">
+                                            <div>
+                                                <span class="font-bold text-gray-700 block mb-1">${item.questionLabel || "問題"}</span>
+                                                <span class="text-red-600 text-xs block">正解: <span class="font-bold">${item.correctAnswerLabel}</span></span>
+                                            </div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        ` : `
+                            <div class="mb-6 text-center text-green-600 font-bold bg-green-50 p-4 rounded-lg">
+                                全問正解！素晴らしい知識です！
+                            </div>
+                        `}
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="${retryFunc}(${isReview})" class="bg-[#8b3a3a] text-white py-3 rounded-lg font-bold hover:bg-[#7a3333] transition-colors flex items-center justify-center">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i> もう一度
+                            </button>
+                            <button onclick="navigateTo('menu')" class="bg-gray-200 text-gray-700 py-3 rounded-lg font-bold hover:bg-gray-300 transition-colors">
+                                メニューへ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- Init ---
+        // Expose functions to window for onclick handlers
+        window.navigateTo = navigateTo;
+        window.setSubView = setSubView;
+        window.toggleComparisonMode = toggleComparisonMode;
+        window.selectThinker = selectThinker;
+        window.updateSearch = updateSearch;
+        window.startTimelineGame = startTimelineGame;
+        window.handleTimelineSelect = handleTimelineSelect;
+        window.startHintGame = startHintGame;
+        window.advanceHint = advanceHint;
+        window.checkHintAnswer = checkHintAnswer;
+        window.startSurvivalGame = startSurvivalGame;
+        window.checkSurvivalAnswer = checkSurvivalAnswer;
+        window.nextTimelineQuestion = nextTimelineQuestion;
+        window.nextHintQuestion = nextHintQuestion;
+
+        // Start App
+        renderApp();
+
+    </script>
+</body>
+</html>
